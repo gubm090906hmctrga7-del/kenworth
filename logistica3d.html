@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKYNET K-MUSEUM | ULTIMATE PRECISION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Montserrat:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --rojo: #ff0000;
+            --azul: #00d2ff;
+            --negro: #000000;
+            /* TU IMAGEN DE FONDO ORIGINAL */
+            --url-fondo: url('WhatsApp Image 2026-01-15 at 8.33.49 PM.jpeg');
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--negro);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 1. FONDO COMPLETO CON PARALLAX DINÁMICO */
+        .fondo-skynet {
+            position: fixed;
+            top: -5%; left: -5%; width: 110%; height: 110%;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.8)), var(--url-fondo);
+            background-size: 100% 100%; /* Imagen completa asegurada */
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -5;
+            transition: transform 0.2s ease-out;
+            filter: contrast(1.1) brightness(0.9);
+        }
+
+        /* 2. CAPA DE INTERFERENCIA TÁCTICA (SCANLINES) */
+        body::before {
+            content: "";
+            position: fixed; inset: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 255, 0.02));
+            background-size: 100% 4px, 4px 100%;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        /* SUELO DE REFERENCIA 3D */
+        .suelo-grid {
+            position: fixed;
+            bottom: -5%; width: 200%; height: 50%;
+            background-image: 
+                linear-gradient(rgba(255,0,0,0) 0%, var(--negro) 90%),
+                linear-gradient(90deg, rgba(255,0,0,0.1) 1px, transparent 1px),
+                linear-gradient(rgba(255,0,0,0.1) 1px, transparent 1px);
+            background-size: 100% 100%, 50px 50px, 50px 50px;
+            transform: rotateX(75deg) translateZ(-100px);
+            z-index: -1;
+        }
+
+        header {
+            position: absolute;
+            top: 40px; text-align: center; width: 100%;
+            z-index: 100;
+        }
+
+        .titulo {
+            font-family: 'Orbitron'; font-size: clamp(1.4rem, 6vw, 3rem);
+            letter-spacing: 12px; text-shadow: 0 0 20px var(--rojo);
+            text-transform: uppercase;
+        }
+
+        /* MOTOR DE ROTACIÓN 3D (ANILLO PERFECTO) */
+        .contenedor-3d {
+            perspective: 2500px;
+            width: 100%; height: 60vh;
+            display: flex; align-items: center; justify-content: center;
+            z-index: 10;
+        }
+
+        .anillo-rotador {
+            position: relative;
+            width: 300px; height: 200px;
+            transform-style: preserve-3d;
+            transition: transform 0.1s linear;
+            will-change: transform;
+        }
+
+        /* TARJETAS VIP MILIMÉTRICAS */
+        .card-unidad {
+            position: absolute;
+            width: clamp(280px, 40vw, 480px);
+            aspect-ratio: 16/9;
+            left: 50%; top: 50%;
+            transform-origin: center;
+            background: #080808;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 5px solid var(--rojo);
+            border-radius: 4px;
+            overflow: hidden;
+            backface-visibility: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+            -webkit-box-reflect: below 2px linear-gradient(transparent, rgba(0,0,0,0.1));
+            display: flex; align-items: center; justify-content: center;
+            transition: border-color 0.4s, box-shadow 0.4s, transform 0.3s;
+        }
+
+        .card-unidad.focussed {
+            border-color: var(--azul);
+            box-shadow: 0 0 35px var(--azul);
+            filter: brightness(1.25);
+            z-index: 100;
+        }
+
+        .card-unidad img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* CONTROLES DE INTERFAZ */
+        .interfaz-seleccion {
+            position: absolute; bottom: 8vh;
+            display: flex; flex-direction: column; align-items: center;
+            z-index: 200;
+        }
+
+        .status-txt {
+            font-family: 'Orbitron'; font-size: 0.8rem;
+            color: var(--azul); margin-bottom: 15px;
+            letter-spacing: 4px; text-transform: uppercase;
+            text-shadow: 0 0 10px var(--azul);
+        }
+
+        .btn-select {
+            background: rgba(0,0,0,0.9);
+            border: 2px solid var(--azul);
+            color: white; padding: 18px 50px;
+            font-family: 'Orbitron'; cursor: pointer;
+            transition: 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+            letter-spacing: 2px;
+        }
+
+        .btn-select:hover {
+            background: var(--azul); color: black;
+            box-shadow: 0 0 30px var(--azul);
+        }
+
+        /* MODAL DE INFORMACIÓN FINAL */
+        .modal {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.98);
+            display: none; justify-content: center; align-items: center;
+            z-index: 3000; backdrop-filter: blur(15px);
+        }
+
+        .box-info {
+            width: 90%; max-width: 1000px;
+            background: #050505; border: 1px solid var(--rojo);
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            border-radius: 4px; overflow: hidden;
+            animation: emerge 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes emerge { from { transform: translateY(50px); opacity: 0; } }
+
+        .content-info { padding: 40px; }
+        .btn-close {
+            background: transparent; border: 1px solid var(--rojo);
+            color: white; padding: 12px 30px;
+            font-family: 'Orbitron'; cursor: pointer; margin-top: 25px;
+            transition: 0.3s;
+        }
+        .btn-close:hover { background: var(--rojo); }
+
+        @media (max-width: 768px) {
+            .box-info { grid-template-columns: 1fr; }
+            .contenedor-3d { height: 50vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fondo-skynet" id="bg-parallax"></div>
+    <div class="suelo-grid"></div>
+
+    <header>
+        <h1 class="titulo">Museo Kenworth</h1>
+        <p style="color:var(--azul); letter-spacing: 5px; font-size: 0.7rem; margin-top: 5px;">Museo de los camiones mas reconocidos de Kenworth</p>
+    </header>
+
+    <div class="contenedor-3d">
+        <div class="anillo-rotador" id="anillo"></div>
+    </div>
+
+    <div class="interfaz-seleccion">
+        <div class="status-txt" id="id-status">ESCANER: ESPERANDO...</div>
+        <button class="btn-select" id="btn-principal" onclick="ejecutarSeleccion()">SELECCIONAR UNIDAD</button>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal" id="modal">
+        <div class="box-info">
+            <div id="m-img" style="background-size: cover; background-position: center; min-height: 350px;"></div>
+            <div class="content-info">
+                <h2 id="m-nombre" style="font-family:'Orbitron'; color: var(--rojo); font-size: 2rem; margin-bottom: 20px;"></h2>
+                <p style="color: #bbb; line-height: 1.8; margin-bottom: 20px;">
+                    REGISTRO SKYNET: Esta unidad Kenworth ha sido verificada en el sector táctico. Posee motorización PACCAR optimizada para operaciones de alto rendimiento y protocolos de navegación autónoma avanzada.
+                </p>
+                <button class="btn-close" onclick="cerrar()">← VOLVER AL MUSEO</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TUS 7 IMÁGENES ORIGINALES
+        const unidades = [
+            { nombre: "KENWORTH T680", img: "https://th.bing.com/th/id/OIP.-691oGyD4bG5AI18seb5AAHaFj" },
+            { nombre: "W990 CLASSIC", img: "https://th.bing.com/th/id/OIP.MMeRY7O8IljiMSNzyfhqcwHaFS" },
+            { nombre: "T880 HEAVY", img: "https://th.bing.com/th/id/OIP.gWfF72QWYBYZscnsX93dLAHaFf?w=252&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" },
+            { nombre: "F700 LUXURY", img: "https://th.bing.com/th/id/OIP.i_MTAc9Rq_GQXAf3UEGSWgHaDt" },
+            { nombre: "K500 OFFROAD", img: "https://th.bing.com/th/id/OIP.9AZnmdtt8Admi24FdAABvwHaD1" },
+            { nombre: "T680 NEXT-GEN", img: "https://th.bing.com/th/id/OIP.FkFiKU5vBfUrVNndJhiMgwHaE6" },
+            { nombre: "TITAN EDITION", img: "https://th.bing.com/th/id/OIP.MQ3kjq-EG7abUz1bCUADtQHaE8" },
+        ];
+
+        const anillo = document.getElementById('anillo');
+        const statusTxt = document.getElementById('id-status');
+        const bgParallax = document.getElementById('bg-parallax');
+        let anguloGlobal = 0;
+        let isPaused = false;
+        const totalU = unidades.length;
+        const radioDinamico = Math.min(window.innerWidth * 0.45, 850);
+
+        // 1. EFECTO PARALLAX DEL FONDO
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX - window.innerWidth / 2) * 0.012;
+            const y = (e.clientY - window.innerHeight / 2) * 0.012;
+            bgParallax.style.transform = `translate(${-x}px, ${-y}px) scale(1.02)`;
+        });
+
+        // 2. CONSTRUCCIÓN DEL ANILLO (SIMETRÍA TOTAL)
+        unidades.forEach((u, i) => {
+            const card = document.createElement('div');
+            card.className = 'card-unidad';
+            const angBase = i * (360 / totalU);
+            
+            card.style.transform = `rotateY(${angBase}deg) translateZ(${radioDinamico}px) translate(-50%, -50%)`;
+            card.style.left = "50%";
+            card.style.top = "50%";
+            
+            card.innerHTML = `<img src="${u.img}" draggable="false">`;
+            card.onclick = () => { if(!isPaused) abrirModal(u); };
+            
+            anillo.appendChild(card);
+            u.anguloRelativo = angBase;
+            u.elemento = card;
+        });
+
+        // 3. MOTOR DE ANIMACIÓN Y DETECCIÓN ENFOCADA
+        function animar() {
+            if (!isPaused) {
+                anguloGlobal -= 0.35; // Velocidad de giro fluida
+                anillo.style.transform = `rotateY(${anguloGlobal}deg)`;
+
+                let masCercana = null;
+                let minDiff = 1000;
+
+                unidades.forEach(u => {
+                    u.elemento.classList.remove('focussed');
+                    
+                    let posReal = (u.anguloRelativo + anguloGlobal) % 360;
+                    if (posReal < 0) posReal += 360;
+                    let diff = Math.min(posReal, 360 - posReal);
+
+                    if (diff < minDiff) {
+                        minDiff = diff;
+                        masCercana = u;
+                    }
+                });
+
+                if (masCercana) {
+                    masCercana.elemento.classList.add('focussed');
+                    statusTxt.innerText = `ID DETECTADO: ${masCercana.nombre}`;
+                    window.unidadActual = masCercana;
+                }
+            }
+            requestAnimationFrame(animar);
+        }
+
+        // 4. CONTROL POR TECLADO (FLECHAS)
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowLeft") anguloGlobal += 12;
+            if (e.key === "ArrowRight") anguloGlobal -= 12;
+            if (e.key === "Enter") ejecutarSeleccion();
+        });
+
+        function ejecutarSeleccion() {
+            if (window.unidadActual) abrirModal(window.unidadActual);
+        }
+
+        function abrirModal(u) {
+            isPaused = true;
+            document.getElementById('m-nombre').innerText = u.nombre;
+            document.getElementById('m-img').style.backgroundImage = `url(${u.img})`;
+            document.getElementById('modal').style.display = 'flex';
+        }
+
+        function cerrar() {
+            document.getElementById('modal').style.display = 'none';
+            isPaused = false;
+        }
+
+        // PAUSAR AL PASAR EL MOUSE (PARA MEJOR VISTA)
+        anillo.addEventListener('mouseenter', () => isPaused = true);
+        anillo.addEventListener('mouseleave', () => isPaused = false);
+
+        // AJUSTE DINÁMICO
+        window.addEventListener('resize', () => {
+            location.reload(); 
+        });
+
+        animar();
+    </script>
+</body>
+</html>
